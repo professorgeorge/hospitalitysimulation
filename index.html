@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Invisible Hotel</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="src/css/styles.css">
+</head>
+<body>
+    <header class="top-nav">
+        <h1>The Invisible Hotel</h1>
+        <div class="metrics">
+            <div class="metric">Day <span id="current-day">1</span></div>
+            <div class="metric">Cash <span id="global-cash">$50,000</span></div>
+            <div class="metric glow">Rating <span id="global-rating">3.5</span> ⭐</div>
+        </div>
+    </header>
+    
+    <main class="container">
+        <!-- Left Panel: Inbox / Events -->
+        <section class="panel inbox-panel">
+            <h2><span class="noise">Inbox & Signals</span></h2>
+            <div id="inbox-feed" class="feed">
+                <!-- Messages/Reviews pushed here -->
+            </div>
+        </section>
+
+        <!-- Center Panel: Dashboard (Lagging Indicators) -->
+        <section class="panel dashboard-panel">
+            <h2>Dashboard</h2>
+            <div class="dashboard-grid">
+                <div class="card">
+                    <h3>Occupancy</h3>
+                    <p id="dash-occupancy">0%</p>
+                </div>
+                <div class="card">
+                    <h3>Reported Morale</h3>
+                    <p id="dash-morale">Unknown</p>
+                </div>
+                <div class="card">
+                    <h3>Reported Sat.</h3>
+                    <p id="dash-satisfaction">Unknown</p>
+                </div>
+                <div class="card error-pulse">
+                    <h3>Turnover Risk</h3>
+                    <p id="dash-turnover">Low</p>
+                </div>
+            </div>
+            
+            <div class="chart-container">
+                <h3>Reputation Trend (Delayed)</h3>
+                <div class="trend-bars" id="trend-rep">
+                    <!-- Bars injected here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Right Panel: Actions / Levers -->
+        <section class="panel levers-panel">
+            <h2>Decisions</h2>
+            <p class="lever-warning">Changes take time. Effects are nonlinear.</p>
+            <div class="lever-group">
+                <h3>Staffing</h3>
+                <button id="btn-hire" class="btn">Hire Staff (-$2000)</button>
+                <button id="btn-fire" class="btn danger">Cut Costs (+$1000/day)</button>
+            </div>
+            <div class="lever-group">
+                <h3>Rate Strategy</h3>
+                <div class="range-display">Current: $<span id="current-rate-ui">150</span>/night</div>
+                <button id="btn-price-up" class="btn">Increase Rates (+$20)</button>
+                <button id="btn-price-down" class="btn">Drop Rates (-$20)</button>
+            </div>
+            <div class="lever-group">
+                <h3>Operations</h3>
+                <button id="btn-train" class="btn">Mandatory Training (-$5000)</button>
+                <button id="btn-pizza" class="btn">Pizza Party (-$500)</button>
+                <button id="btn-marketing" class="btn">Run Ad Campaign (-$3000)</button>
+            </div>
+            
+            <div class="game-controls">
+                <button id="btn-help" class="btn">How to Play</button>
+                <button id="btn-reset" class="btn danger outline">Reset Sim</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer for Credits -->
+    <footer class="app-footer">
+        Conceptualization and design by <a href="https://www.linkedin.com/in/beingbabu/" target="_blank">Professor Babu George</a>.
+    </footer>
+
+    <!-- Modal for Crises -->
+    <div id="modal-container" class="hidden">
+        <div class="modal">
+            <h2 id="modal-title">Alert</h2>
+            <p id="modal-body">Description</p>
+            <div id="modal-options" class="modal-options">
+                <!-- Buttons injected dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Core Engine -->
+    <script src="src/js/utils/db.js"></script>
+    <script src="src/js/state.js"></script>
+    
+    <!-- Systems -->
+    <script src="src/js/systems/staff.js"></script>
+    <script src="src/js/systems/guests.js"></script>
+    <script src="src/js/systems/reputation.js"></script>
+    <script src="src/js/systems/events.js"></script>
+    
+    <!-- UI -->
+    <script src="src/js/ui/inbox.js"></script>
+    <script src="src/js/ui/dashboard.js"></script>
+    <script src="src/js/ui/decisions.js"></script>
+    
+    <!-- Loop -->
+    <script src="src/js/main.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js');
+        }
+    </script>
+</body>
+</html>
